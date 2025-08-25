@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Agent Orchestrator</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .examples {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+        }
+        .example {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border-left: 4px solid #007bff;
+        }
+        .example h4 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        .status {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        .quick-fill {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            color: #1976d2;
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        .quick-fill:hover {
+            background: #bbdefb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Multi-Agent Orchestrator</h1>
+        
+        <div class="status">
+            <h3>System Status</h3>
+            <p><strong>Agents:</strong> GitHub Agent, Calendar Agent, Gmail Agent, Orchestrator</p>
+            <p><strong>Integrations:</strong> GitHub API, Google Calendar, Gmail</p>
+            <p><strong>Features:</strong> PR Analysis, Meeting Scheduling, Email Management</p>
+        </div>
+
+        <form action="/execute-form" method="post">
+            <div class="form-group">
+                <label for="task">Task Description:</label>
+                <textarea name="task" id="task" placeholder="Describe what you want the agents to do...
+
+Examples:
+• Check PR #123 in myorg/myrepo and schedule a meeting with john if there are issues
+• Check my emails for meeting requests and create calendar events
+• Show the health status of myorg/myrepo repository
+• Get my upcoming calendar events for next week
+• Send email notification about repository status"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="repository">Repository (optional):</label>
+                <input type="text" name="repository" id="repository" placeholder="e.g., myorg/myrepo">
+            </div>
+            
+            <div class="form-group">
+                <label for="pr_number">PR Number (optional):</label>
+                <input type="number" name="pr_number" id="pr_number" placeholder="e.g., 123">
+            </div>
+            
+            <div class="form-group">
+                <label for="attendees">Meeting Attendees (optional):</label>
+                <input type="text" name="attendees" id="attendees" placeholder="e.g., john, sarah, mike">
+            </div>
+            
+            <button type="submit">🚀 Execute Workflow</button>
+        </form>
+
+        <div class="examples">
+            <h3>Example Workflows</h3>
+            
+            <div class="example">
+                <h4>🔍 PR Review Workflow</h4>
+                <p>Check a GitHub PR and schedule a meeting if issues are found</p>
+                <code>Check PR #123 in myorg/myrepo and schedule a meeting with john if there are issues</code>
+                <a href="#" class="quick-fill" onclick="fillForm('Check PR #123 in myorg/myrepo and schedule a meeting with john if there are issues', 'myorg/myrepo', 123, 'john, sarah')">Quick Fill</a>
+            </div>
+            
+            <div class="example">
+                <h4>📧 Email Meeting Workflow</h4>
+                <p>Check emails for meeting requests and create calendar events</p>
+                <code>Check my emails for meeting requests and create calendar events</code>
+                <a href="#" class="quick-fill" onclick="fillForm('Check my emails for meeting requests and create calendar events', '', '', '')">Quick Fill</a>
+            </div>
+            
+            <div class="example">
+                <h4>🏥 Repository Health Check</h4>
+                <p>Get overall health status of a repository</p>
+                <code>Check the health of myorg/myrepo repository</code>
+                <a href="#" class="quick-fill" onclick="fillForm('Check the health of myorg/myrepo repository', 'myorg/myrepo', '', '')">Quick Fill</a>
+            </div>
+            
+            <div class="example">
+                <h4>📅 Calendar Overview</h4>
+                <p>Get upcoming calendar events</p>
+                <code>Show my upcoming calendar events for the next week</code>
+                <a href="#" class="quick-fill" onclick="fillForm('Show my upcoming calendar events for the next week', '', '', '')">Quick Fill</a>
+            </div>
+            
+            <div class="example">
+                <h4>📬 Recent Emails</h4>
+                <p>Get recent Gmail messages</p>
+                <code>Show my recent emails from the last 24 hours</code>
+                <a href="#" class="quick-fill" onclick="fillForm('Show my recent emails from the last 24 hours', '', '', '')">Quick Fill</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function fillForm(task, repo, prNumber, attendees) {
+            document.getElementById('task').value = task;
+            document.getElementById('repository').value = repo;
+            document.getElementById('pr_number').value = prNumber;
+            document.getElementById('attendees').value = attendees;
+        }
+    </script>
+</body>
+</html>
